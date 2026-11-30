@@ -801,6 +801,175 @@ import matplotlib.pyplot as plt
 %matplotlib inline
 ```
 
+## Machine Learning Pipeline
+
+A machine learning pipeline is a structured sequence of operations that transforms raw data into a trained model capable of making predictions in real-world applications.
+
+The pipeline consists of six fundamental stages.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="100%" role="img" aria-label="Six stages of the machine learning pipeline">
+  <defs>
+    <marker id="ml-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="10" y="10" width="800" height="290" rx="15" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="410" y="40" font-size="20" font-weight="bold" fill="#1e293b">Machine Learning Pipeline</text>
+    <g stroke-width="1.5">
+      <rect x="40" y="65" width="210" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+      <rect x="305" y="65" width="210" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+      <rect x="570" y="65" width="210" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+      <rect x="570" y="200" width="210" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/>
+      <rect x="305" y="200" width="210" height="80" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+      <rect x="40" y="200" width="210" height="80" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    </g>
+    <g font-size="15" font-weight="bold" fill="#1e293b">
+      <text x="145" y="95">1. Data Ingestion</text>
+      <text x="410" y="95">2. Data Preparation</text>
+      <text x="675" y="95">3. Model Building</text>
+      <text x="675" y="230">4. Training</text>
+      <text x="410" y="230">5. Evaluation</text>
+      <text x="145" y="230">6. Deployment</text>
+    </g>
+    <g font-size="12" fill="#475569">
+      <text x="145" y="120">Collect raw data</text>
+      <text x="410" y="120">Clean and transform</text>
+      <text x="675" y="120">Define architecture</text>
+      <text x="675" y="255">Learn from data</text>
+      <text x="410" y="255">Test and debug</text>
+      <text x="145" y="255">Real-world inference</text>
+    </g>
+  </g>
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ml-arrow)">
+    <path d="M250 105 H298"/>
+    <path d="M515 105 H563"/>
+    <path d="M675 145 V193"/>
+    <path d="M570 240 H522"/>
+    <path d="M305 240 H257"/>
+  </g>
+</svg>
+
+1. __Data Ingestion__: Data ingestion involves collecting raw data from its sources and organising it into a format that can be processed efficiently by the machine learning framework.
+    Real-world data frequently contains quality issues, including:
+    
+    - Inconsistent data formats.
+    - Missing values.
+    - Invalid measurements.
+    - Unrealistic values.
+
+    Identifying these problems is an important part of understanding the input data before model development begins.
+
+2. __Data Preparation__: Data preparation transforms raw information into a representation suitable for machine learning.
+    The main operations include:
+    - **Data cleaning:** correcting errors and removing invalid records.
+    - **Deduplication:** eliminating duplicate observations.
+    - **Missing value handling:** addressing incomplete records.
+    - **Data transformation:** converting data into consistent, usable formats.
+    - **Feature engineering:** deriving meaningful input variables from existing information.
+
+    Data preparation often consumes a substantial proportion of the development time in machine learning projects.
+    
+    The quality of the training data directly influences the quality of the resulting model. Even a well-designed neural network may perform poorly when trained on unreliable data.
+
+3. __Model Building__: Model building involves selecting and defining a neural network architecture appropriate for the problem being solved.
+
+    The architecture determines:
+    
+    - The number of neurons.
+    - How neurons are connected.
+    - The types of layers used in the network.
+    
+    A model may consist of a single neuron that learns a relationship between an input and an output, or a more complex architecture containing multiple interconnected layers.
+    
+    PyTorch provides a consistent approach to defining both simple and complex neural network architectures.
+
+4. __Model Training__: Training is the process through which a model learns patterns from historical data.
+    
+    During training, the model receives input data together with its expected outputs. It makes predictions, measures prediction errors, and progressively adjusts its learnable parameters to improve its performance.
+    
+    The training process requires three fundamental components:
+    
+    | Component | Purpose |
+    |---|---|
+    | Loss function | Measures prediction errors. |
+    | Optimizer | Guides the adjustment of model parameters. |
+    | Learning rate | Controls the magnitude of parameter updates. |
+    
+    These components operate within a **training loop**.
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="100%" role="img" aria-label="Neural network training loop">
+      <defs>
+        <marker id="train-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+        </marker>
+      </defs>
+      <rect x="10" y="10" width="740" height="330" rx="15" fill="#f8fafc" stroke="#cbd5e1"/>
+      <g font-family="Arial, sans-serif" text-anchor="middle">
+        <text x="380" y="40" font-size="20" font-weight="bold" fill="#1e293b">Model Training Loop</text>
+        <rect x="30" y="70" width="160" height="65" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <rect x="275" y="70" width="175" height="65" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+        <rect x="545" y="70" width="180" height="65" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+        <rect x="545" y="220" width="180" height="65" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+        <rect x="275" y="220" width="175" height="65" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+        <rect x="30" y="220" width="160" height="65" rx="8" fill="#fef3c7" stroke="#d97706"/>
+        <g font-size="14" font-weight="bold" fill="#1e293b">
+          <text x="110" y="107">Input Data</text>
+          <text x="362" y="107">Neural Network</text>
+          <text x="635" y="107">Prediction</text>
+          <text x="635" y="257">Loss Function</text>
+          <text x="362" y="257">Optimizer</text>
+          <text x="110" y="250">Expected Output</text>
+          <text x="110" y="269" font-size="12" font-weight="normal">Ground Truth</text>
+        </g>
+        <g font-size="12" fill="#475569">
+          <text x="362" y="171">Update parameters</text>
+          <text x="380" y="315">Repeat to improve predictions</text>
+        </g>
+      </g>
+      <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#train-arrow)">
+        <path d="M190 102 H268"/>
+        <path d="M450 102 H538"/>
+        <path d="M635 135 V213"/>
+        <path d="M545 252 H457"/>
+        <path d="M362 220 V143"/>
+        <path d="M110 285 V298 H635 V292" stroke-dasharray="5 4"/>
+      </g>
+    </svg>
+    
+    The training loop repeatedly performs the following operations:
+    
+    1. Supply input data to the model.
+    2. Generate predictions.
+    3. Compare predictions with expected outputs.
+    4. Calculate prediction errors using a loss function.
+    5. Update model parameters using an optimiser.
+    6. Repeat the process.
+    
+    The objective is to progressively reduce prediction errors and improve the model's ability to learn meaningful relationships from data.
+
+5. __Model Evaluation and Debugging__: Successful training does not necessarily mean that a model can make reliable predictions on new data.
+    
+    Model evaluation measures performance using a **test dataset** that was excluded from the training process.
+    
+    The evaluation process determines:
+    
+    - How accurately the model predicts unseen observations.
+    - How frequently prediction errors occur.
+    - The magnitude of prediction errors.
+    - Whether the model is sufficiently reliable for its intended application.
+    
+    Debugging involves identifying and investigating problems when model predictions do not meet expectations.
+    
+    The fundamental objective of evaluation is to determine whether the model can generalise beyond its training data.
+
+6. __Model Deployment__: Deployment is the final stage of the machine learning pipeline.
+    
+    It involves making the trained and evaluated model available for practical use, allowing it to receive new inputs and generate predictions in real-world applications.
+    
+    Deployment follows successful model training and evaluation.
+
+
 ## Deep Learning with Python
 
 Deep learning is a subset of machine learning that uses neural networks to learn patterns and relationships from data. Instead of explicitly programming rules, a neural network learns from examples and develops the ability to make predictions on unseen data.
@@ -1082,178 +1251,6 @@ A neural network is fundamentally constructed from simple mathematical operation
 
 
 
-
-
-### Machine Learning Pipeline
-
-A machine learning pipeline is a structured sequence of operations that transforms raw data into a trained model capable of making predictions in real-world applications.
-
-The pipeline consists of six fundamental stages.
-
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="100%" role="img" aria-label="Six stages of the machine learning pipeline">
-  <defs>
-    <marker id="ml-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
-    </marker>
-  </defs>
-  <rect x="10" y="10" width="800" height="290" rx="15" fill="#f8fafc" stroke="#cbd5e1"/>
-  <g font-family="Arial, sans-serif" text-anchor="middle">
-    <text x="410" y="40" font-size="20" font-weight="bold" fill="#1e293b">Machine Learning Pipeline</text>
-    <g stroke-width="1.5">
-      <rect x="40" y="65" width="210" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/>
-      <rect x="305" y="65" width="210" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
-      <rect x="570" y="65" width="210" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
-      <rect x="570" y="200" width="210" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/>
-      <rect x="305" y="200" width="210" height="80" rx="10" fill="#ffedd5" stroke="#ea580c"/>
-      <rect x="40" y="200" width="210" height="80" rx="10" fill="#dcfce7" stroke="#16a34a"/>
-    </g>
-    <g font-size="15" font-weight="bold" fill="#1e293b">
-      <text x="145" y="95">1. Data Ingestion</text>
-      <text x="410" y="95">2. Data Preparation</text>
-      <text x="675" y="95">3. Model Building</text>
-      <text x="675" y="230">4. Training</text>
-      <text x="410" y="230">5. Evaluation</text>
-      <text x="145" y="230">6. Deployment</text>
-    </g>
-    <g font-size="12" fill="#475569">
-      <text x="145" y="120">Collect raw data</text>
-      <text x="410" y="120">Clean and transform</text>
-      <text x="675" y="120">Define architecture</text>
-      <text x="675" y="255">Learn from data</text>
-      <text x="410" y="255">Test and debug</text>
-      <text x="145" y="255">Real-world inference</text>
-    </g>
-  </g>
-  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ml-arrow)">
-    <path d="M250 105 H298"/>
-    <path d="M515 105 H563"/>
-    <path d="M675 145 V193"/>
-    <path d="M570 240 H522"/>
-    <path d="M305 240 H257"/>
-  </g>
-</svg>
-
-1. __Data Ingestion__: Data ingestion involves collecting raw data from its sources and organising it into a format that can be processed efficiently by the machine learning framework.
-    Real-world data frequently contains quality issues, including:
-    
-    - Inconsistent data formats.
-    - Missing values.
-    - Invalid measurements.
-    - Unrealistic values.
-
-    Identifying these problems is an important part of understanding the input data before model development begins.
-
-2. __Data Preparation__: Data preparation transforms raw information into a representation suitable for machine learning.
-    The main operations include:
-    - **Data cleaning:** correcting errors and removing invalid records.
-    - **Deduplication:** eliminating duplicate observations.
-    - **Missing value handling:** addressing incomplete records.
-    - **Data transformation:** converting data into consistent, usable formats.
-    - **Feature engineering:** deriving meaningful input variables from existing information.
-
-    Data preparation often consumes a substantial proportion of the development time in machine learning projects.
-    
-    The quality of the training data directly influences the quality of the resulting model. Even a well-designed neural network may perform poorly when trained on unreliable data.
-
-3. __Model Building__: Model building involves selecting and defining a neural network architecture appropriate for the problem being solved.
-
-    The architecture determines:
-    
-    - The number of neurons.
-    - How neurons are connected.
-    - The types of layers used in the network.
-    
-    A model may consist of a single neuron that learns a relationship between an input and an output, or a more complex architecture containing multiple interconnected layers.
-    
-    PyTorch provides a consistent approach to defining both simple and complex neural network architectures.
-
-4. __Model Training__: Training is the process through which a model learns patterns from historical data.
-    
-    During training, the model receives input data together with its expected outputs. It makes predictions, measures prediction errors, and progressively adjusts its learnable parameters to improve its performance.
-    
-    The training process requires three fundamental components:
-    
-    | Component | Purpose |
-    |---|---|
-    | Loss function | Measures prediction errors. |
-    | Optimizer | Guides the adjustment of model parameters. |
-    | Learning rate | Controls the magnitude of parameter updates. |
-    
-    These components operate within a **training loop**.
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="100%" role="img" aria-label="Neural network training loop">
-      <defs>
-        <marker id="train-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-          <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
-        </marker>
-      </defs>
-      <rect x="10" y="10" width="740" height="330" rx="15" fill="#f8fafc" stroke="#cbd5e1"/>
-      <g font-family="Arial, sans-serif" text-anchor="middle">
-        <text x="380" y="40" font-size="20" font-weight="bold" fill="#1e293b">Model Training Loop</text>
-        <rect x="30" y="70" width="160" height="65" rx="8" fill="#dbeafe" stroke="#2563eb"/>
-        <rect x="275" y="70" width="175" height="65" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
-        <rect x="545" y="70" width="180" height="65" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
-        <rect x="545" y="220" width="180" height="65" rx="8" fill="#fee2e2" stroke="#dc2626"/>
-        <rect x="275" y="220" width="175" height="65" rx="8" fill="#dcfce7" stroke="#16a34a"/>
-        <rect x="30" y="220" width="160" height="65" rx="8" fill="#fef3c7" stroke="#d97706"/>
-        <g font-size="14" font-weight="bold" fill="#1e293b">
-          <text x="110" y="107">Input Data</text>
-          <text x="362" y="107">Neural Network</text>
-          <text x="635" y="107">Prediction</text>
-          <text x="635" y="257">Loss Function</text>
-          <text x="362" y="257">Optimizer</text>
-          <text x="110" y="250">Expected Output</text>
-          <text x="110" y="269" font-size="12" font-weight="normal">Ground Truth</text>
-        </g>
-        <g font-size="12" fill="#475569">
-          <text x="362" y="171">Update parameters</text>
-          <text x="380" y="315">Repeat to improve predictions</text>
-        </g>
-      </g>
-      <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#train-arrow)">
-        <path d="M190 102 H268"/>
-        <path d="M450 102 H538"/>
-        <path d="M635 135 V213"/>
-        <path d="M545 252 H457"/>
-        <path d="M362 220 V143"/>
-        <path d="M110 285 V298 H635 V292" stroke-dasharray="5 4"/>
-      </g>
-    </svg>
-    
-    The training loop repeatedly performs the following operations:
-    
-    1. Supply input data to the model.
-    2. Generate predictions.
-    3. Compare predictions with expected outputs.
-    4. Calculate prediction errors using a loss function.
-    5. Update model parameters using an optimiser.
-    6. Repeat the process.
-    
-    The objective is to progressively reduce prediction errors and improve the model's ability to learn meaningful relationships from data.
-
-5. __Model Evaluation and Debugging__: Successful training does not necessarily mean that a model can make reliable predictions on new data.
-    
-    Model evaluation measures performance using a **test dataset** that was excluded from the training process.
-    
-    The evaluation process determines:
-    
-    - How accurately the model predicts unseen observations.
-    - How frequently prediction errors occur.
-    - The magnitude of prediction errors.
-    - Whether the model is sufficiently reliable for its intended application.
-    
-    Debugging involves identifying and investigating problems when model predictions do not meet expectations.
-    
-    The fundamental objective of evaluation is to determine whether the model can generalise beyond its training data.
-
-6. __Model Deployment__: Deployment is the final stage of the machine learning pipeline.
-    
-    It involves making the trained and evaluated model available for practical use, allowing it to receive new inputs and generate predictions in real-world applications.
-    
-    Deployment follows successful model training and evaluation.
-
-
-
 ```python
 X = irisData.data
 y = irisData.target
@@ -1476,15 +1473,8 @@ print(f'{X_train.shape = } is 80% for training',
 Convert the above NumPy arrays to Pytorch:
 ```
 
+PyTorch represents data as **tensors**, which are containers optimised for the mathematical operations that neural networks require.
 
-```python
-import torch
-print('CUDA Available:', torch.cuda.is_available()); 
-print('Device:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'None')
-```
-
-    CUDA Available: True
-    Device: AMD Radeon Graphics
 
 
 
@@ -1495,7 +1485,84 @@ y_tensor_train = torch.tensor(y_train, dtype=torch.long)
 y_tensor_test = torch.tensor(y_test, dtype=torch.long)
 ```
 
-Create Model:
+### Neural Network
+The simplest neural network consists of a single neuron that performs a linear transformation.
+
+```python
+model = nn.Sequential(
+    nn.Linear(1, 1)
+)
+```
+
+The `nn.Sequential` container passes data through its layers in sequential order.
+
+The `nn.Linear(1, 1)` layer specifies:
+
+- One input feature.
+- One output value.
+- A trainable weight.
+- A trainable bias.
+
+The mathematical representation of the neuron is:
+
+$$
+\hat{y} = wx + b
+$$
+
+Where:
+
+- $x$ is the input feature.
+- $w$ is the weight.
+- $b$ is the bias.
+- $\hat{y}$ is the predicted output.
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 700 250"
+     width="100%"
+     role="img"
+     aria-label="Single linear neuron architecture">
+  <rect width="700" height="250" rx="12" fill="#f8fafc"/>
+  <defs>
+    <marker id="neuron-arrow" markerWidth="10"
+            markerHeight="10" refX="9" refY="3"
+            orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g font-family="Arial, sans-serif"
+     text-anchor="middle" fill="#1e293b">
+    <circle cx="85" cy="145" r="35"
+            fill="#dbeafe" stroke="#2563eb"/>
+    <text x="85" y="151" font-size="22">x</text>
+    <text x="85" y="202" font-size="15">Input</text>
+    <line x1="120" y1="145" x2="297" y2="145"
+          stroke="#475569" stroke-width="2"
+          marker-end="url(#neuron-arrow)"/>
+    <text x="210" y="130" font-size="17">Weight (w)</text>
+    <rect x="300" y="105" width="130" height="80"
+          rx="12" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="365" y="153" font-size="22">wx + b</text>
+    <text x="365" y="211" font-size="15">Linear neuron</text>
+    <circle cx="365" cy="40" r="23"
+            fill="#fef3c7" stroke="#d97706"/>
+    <text x="365" y="46" font-size="20">b</text>
+    <text x="416" y="45" font-size="15">Bias</text>
+    <line x1="365" y1="63" x2="365" y2="102"
+          stroke="#475569" stroke-width="2"
+          marker-end="url(#neuron-arrow)"/>
+    <line x1="430" y1="145" x2="570" y2="145"
+          stroke="#475569" stroke-width="2"
+          marker-end="url(#neuron-arrow)"/>
+    <circle cx="610" cy="145" r="35"
+            fill="#f3e8ff" stroke="#9333ea"/>
+    <text x="610" y="152" font-size="22">ŷ</text>
+    <text x="610" y="202" font-size="15">Prediction</text>
+  </g>
+</svg>
+
+During training, the neuron learns the weight and bias that produce the best-fitting line through the training data.
+
+Here the Neural network for the Iris dataset:
 
 
 ```python
@@ -1514,17 +1581,54 @@ class IrisModel(nn.Module):
 model = IrisModel()
 ```
 
-Create loss criteria:
+#### Loss Function
+The loss function measures the difference between predicted and actual values.
+
+The **Mean Squared Error (MSE)** is the simplest to explain:
+
+```python
+loss_function = nn.MSELoss()
+```
+
+The mathematical representation of MSE is:
+
+$$
+\mathcal{L} =
+\frac{1}{N}
+\sum_{i=1}^{N}(y_i-\hat{y}_i)^2
+$$
+
+Where:
+
+- $N$ is the number of samples.
+- $y_i$ is the actual value.
+- $\hat{y}_i$ is the predicted value.
+- $\mathcal{L}$ is the calculated loss.
+
+Larger prediction errors receive a greater penalty because the differences are squared.
+
+The objective of training is to minimise this loss.
+
+#### Cross-Entropy Loss (`nn.CrossEntropyLoss`)
+
+Here we use `nn.CrossEntropyLoss` measures the difference between the predicted class probabilities and the actual class labels. It is commonly used in multi-class classification problems:
 
 
 ```python
 loss_criterion =nn.CrossEntropyLoss() # best for the classification problems
 ```
 
+#### Optimisation
+An optimiser updates the trainable parameters of a neural network to reduce prediction errors.
+The `model.parameters()` method provides access to the trainable weight and bias.
 
-```python
+The learning rate (`lr`) controls the magnitude of parameter updates.
+
+- A small learning rate produces smaller adjustments.
+- A large learning rate produces larger adjustments.
+- Extremely small or large learning rates can create training difficulties.
+
 Create optimiser:
-```
 
 
 ```python
@@ -1532,7 +1636,69 @@ import torch.optim as optim
 optimiser = optim.Adam(model.parameters(), lr =0.01)
 ```
 
-Train the model:
+Training is an iterative process in which the model makes predictions, calculates errors and adjusts its parameters.
+
+Each complete pass through the training dataset is called an **epoch**.
+
+Training Loop Operations
+
+| Operation                       | Description                                     |
+| ------------------------------- | ----------------------------------------------- |
+| `optimiser.zero_grad()`         | Clears gradients from the previous iteration    |
+| `model(inputs)`                 | Performs a forward pass to generate predictions |
+| `loss_function(outputs, times)` | Calculates the prediction error                 |
+| `loss.backward()`               | Calculates gradients through backpropagation    |
+| `optimiser.step()`              | Updates the trainable parameters                |
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 700 495"
+     width="100%"
+     role="img"
+     aria-label="PyTorch iterative training workflow">
+  <rect width="700" height="495" rx="12" fill="#f8fafc"/>
+  <defs>
+    <marker id="training-arrow" markerWidth="10"
+            markerHeight="10" refX="9" refY="3"
+            orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g font-family="Arial, sans-serif"
+     text-anchor="middle" fill="#1e293b">
+    <rect x="155" y="20" width="350" height="60"
+          rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="330" y="44" font-size="16">Clear Gradients</text>
+    <text x="330" y="65" font-size="13">optimizer.zero_grad()</text>
+    <rect x="155" y="110" width="350" height="60"
+          rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="330" y="134" font-size="16">Forward Pass</text>
+    <text x="330" y="155" font-size="13">outputs = model(inputs)</text>
+    <rect x="155" y="200" width="350" height="60"
+          rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="330" y="224" font-size="16">Calculate Loss</text>
+    <text x="330" y="245" font-size="13">loss_function(outputs, times)</text>
+    <rect x="155" y="290" width="350" height="60"
+          rx="8" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="330" y="314" font-size="16">Backpropagation</text>
+    <text x="330" y="335" font-size="13">loss.backward()</text>
+    <rect x="155" y="380" width="350" height="60"
+          rx="8" fill="#f3e8ff" stroke="#9333ea"/>
+    <text x="330" y="404" font-size="16">Update Weight and Bias</text>
+    <text x="330" y="425" font-size="13">optimizer.step()</text>
+    <g stroke="#475569" stroke-width="2"
+       fill="none" marker-end="url(#training-arrow)">
+      <path d="M330 80 V107"/>
+      <path d="M330 170 V197"/>
+      <path d="M330 260 V287"/>
+      <path d="M330 350 V377"/>
+      <path d="M505 410 H590 V50 H508"/>
+    </g>
+    <text x="612" y="230" font-size="15"
+          transform="rotate(90 612 230)">Next Epoch</text>
+    <text x="330" y="475" font-size="15">Repeat for 1000 epochs</text>
+  </g>
+</svg>
+
 
 
 ```python
@@ -1561,6 +1727,13 @@ for epoch in range(epochs):
     Epoch 800 Loss = 0.16352887451648712
     Epoch 900 Loss = 0.14881643652915955
 
+
+> PyTorch accumulates gradients by default. Therefore, clearing previous gradients is necessary in this training loop.
+{:.note}
+
+#### Backpropagation
+
+Backpropagation `loss.backward()` calculates how the loss changes with respect to the trainable parameters. It computes the gradients of the **weight and bias**. The optimiser subsequently uses these gradients to update the parameters.
 
 here the model has trained int he above training process:
 
@@ -1591,7 +1764,12 @@ loss_curve_fig.set_label("Training_loss_curve")
     
 
 
-Model is ready, to do the predictions. Generate the report:
+#### Inference
+
+After training, the neural network can generate predictions for previously unseen inputs. The `torch.no_grad()` context manager disables gradient tracking.
+
+Unlike training, inference does not require gradient calculation or parameter updates. Consequently, disabling gradient tracking makes prediction more computationally efficient.
+
 
 
 ```python
