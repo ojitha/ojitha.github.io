@@ -1,59 +1,43 @@
 ---
+title: "AWS Bedrock Foundation Models"
+description: "Amazon Bedrock foundation models use with Boto3"
+# last_modified_at: 2026-11-18 00:00:00 +1100   # uncomment when you revise the post
+
+# ── Taxonomy (categories feed the URL, so don't change them) ──
 layout: post
-title:  AWS Bedrock Foundation Models
-date:   2025-04-27
-mermaid: true
 categories: [AI, AWS]
-toc: true
+tags: [Boto3, Bedrock]
+
+video_id: "6jF4Wsi9C3A"
+video_alt: "Build with Amazon Bedrock foundation models"
+
+# ── Social / SEO image (og:image, twitter:image) ────────────
+image:
+  path: https://i.ytimg.com/vi/6jF4Wsi9C3A/maxresdefault.jpg
+  width: 1280
+  height: 720
+  alt: "Amazon Bedrock foundation models use with Boto 3"
+excerpt: |-
+  <div class="image-text-container">
+  <div class="image-column">
+  <img src="https://i.ytimg.com/vi/6jF4Wsi9C3A/mqdefault.jpg" alt="AWS Bedrock Foundation Models video thumbnail" width="320" height="180" loading="lazy" decoding="async">
+  </div><div class="text-column">
+    <p>The provided documentation explores the <strong>fundamentals of generative artificial intelligence</strong> and foundation models utilising <strong>Amazon Web Services Bedrock</strong>. It details how to interact with these systems through specific <strong>inference parameters</strong> like temperature and top-p, alongside application programming interfaces such as <code>InvokeModel</code> and the unified <code>Converse</code> API. Furthermore, the material examines advanced customisation strategies, including <strong>prompt-based learning</strong> and <strong>domain adaptation</strong>, to refine model outputs for distinct use cases. To overcome token limitations, the text highlights the integration of <strong>external context</strong> and vector embeddings through specialized databases. Finally, it outlines architectural methodologies like the <strong>map-reduced pattern</strong> to process excessively large documents efficiently.</p>
+  </div></div>
+mermaid: true
+maths: false
 typora-root-url: /Users/ojitha/GitHub/ojitha.github.io
-typora-copy-images-to: ../assets/images/${filename}
+typora-copy-images-to: ../../blog/assets/images/${filename}
 ---
-
-<style>
-/* Styles for the two-column layout */
-.image-text-container {
-    display: flex; /* Enables flexbox */
-    flex-wrap: wrap; /* Allows columns to stack on small screens */
-    gap: 20px; /* Space between the image and text */
-    align-items: center; /* Vertically centers content in columns */
-    margin-bottom: 20px; /* Space below this section */
-}
-
-.image-column {
-    flex: 1; /* Allows this column to grow */
-    min-width: 250px; /* Minimum width for the image column before stacking */
-    max-width: 40%; /* Maximum width for the image column to not take up too much space initially */
-    box-sizing: border-box; /* Include padding/border in element's total width/height */
-}
-
-.text-column {
-    flex: 2; /* Allows this column to grow more (e.g., twice as much as image-column) */
-    min-width: 300px; /* Minimum width for the text column before stacking */
-    box-sizing: border-box;
-}
-
-
-</style>
-
-<div class="image-text-container">
-    <div class="image-column">
-        <img src="/assets/images/2025-04-27-AWS-LLM-Basics/AWS_LLM_Basics.png" alt="ADFS SSO for Kibana Diagram">
-    </div>
-    <div class="text-column">
-<p>Dive into the essentials of Large Language Models (LLMs) and Foundation Models (FMs) on Amazon Web Services (AWS). This guide explores leveraging AWS Bedrock and related services for building and interacting with powerful generative AI models. </P>
-<p>Learn about key concepts including prompt engineering, fine-tuning techniques like prompt-based learning and domain adaptation, and managing inference parameters such as Temperature, Top K, and Top P. Discover how to utilise AWS FM APIs. This post provides the foundational knowledge required to get started with LLMS on AWS.</p>
-    </div>
-</div>
-
-📚  The [second part]({% post_url 2025-05-01-AWS-LLM-langchain %}) describes how to use LangChain with AWS Bedrock.
 
 <!--more-->
 
-------
+{% assign summary = page.excerpt | split: '<div class="text-column">' | last | split: '</div>' | first | strip %}
+{% include video-summary.html id=page.video_id content=summary %}
 
 * TOC
 {:toc}
-------
+
 
 ## Foundation Model
 
