@@ -1,31 +1,47 @@
 ---
+title: "Structured Model for AI"
+description: "Python TypedDict & Pydantic used for AI structured communication in LangChain, AutoGen, CrewAI and os for schema generation, runtime validation."
+date: 2025-09-07
+
+# ── Taxonomy (categories feed the URL, so don't change them) ──
 layout: post
-title:  Structured Model for AI
-date:   2025-09-07
 categories: [Python, AI, LangGraph, LangChain, ChatGPT]
+tags: [PyDantic]
+
+# ── Social / SEO image (og:image, twitter:image) ────────────
+image:
+  path: https://i.ytimg.com/vi/uM_YN8RAz2E/maxresdefault.jpg
+  width: 1280
+  height: 720
+  alt: "LangChain Agent on Bedrock video thumbnail"
+excerpt: |-
+  <div class="image-text-container">
+  <div class="image-column">
+  <img src="https://i.ytimg.com/vi/uM_YN8RAz2E/mqdefault.jpg" alt="LangChain Agent on Bedrock video thumbnail" width="320" height="180" loading="lazy" decoding="async">
+  </div>
+  <div class="text-column">
+  <p>Python type annotations are essential for AI agent development with frameworks like LangGraph and AutoGen, enabling automatic schema generation, runtime validation, and seamless LLM integration. This comprehensive guide explores modern Python typing features, including TypedDict for state management, Pydantic models for data validation, and parameterised generics. It covers practical implementations using Python 3.12+ syntax, structured output with ChatGPT, and real-world examples demonstrating tool registration and function calling. The tutorial shows how type hints evolve from optional documentation to architectural foundations in AI development, providing automatic error handling, JSON schema generation, and reliable data flow between agents, resulting in robust conversational AI systems.</p>
+  </div>
+  </div>
 mermaid: true
+maths: false
 typora-root-url: /Users/ojitha/GitHub/ojitha.github.io
-typora-copy-images-to: ../assets/images/${filename}
+typora-copy-images-to: ../../blog/assets/images/${filename}
 ---
-
-
-{% include video-summary.html
-   id="uM_YN8RAz2E"
-   content="<p>Python type annotations are essential for AI agent development with frameworks like LangGraph and AutoGen, enabling automatic schema generation, runtime validation, and seamless LLM integration. This comprehensive guide explores modern Python typing features including TypedDict for state management, PyDantic models for data validation, and parameterized generics. It covers practical implementations using Python 3.12+ syntax, structured output with ChatGPT, and real-world examples demonstrating tool registration and function calling. The tutorial showcases how type hints transform from optional documentation to architectural foundations in AI development, providing automatic error handling, JSON schema generation, and reliable data flow between agents for robust conversational AI systems.</p>" %}
-
 
 <!--more-->
 
-📝 [Jupyter Notebook](https://github.com/ojitha/learn-langgraph/blob/main/aiagents/2025-09-06-Python_Type_Annotation.ipynb){:target="_blank"}
+{% assign summary = page.excerpt | split: '<div class="text-column">' | last | split: '</div>' | first | strip %}
+{% include video-summary.html id="uM_YN8RAz2E" content=summary %}
 
 ------
 
 * TOC
 {:toc}
-------
+
 
 ## Introduction
-I'll dive into researching why Python type annotations are particularly important for AI agent development with frameworks like LangGraph and AutoGen. This is a great technical question that touches on both software engineering best practices and the specific needs of AI agent frameworks.
+I'll explore why Python type annotations are particularly important for AI agent development with frameworks like LangGraph and AutoGen. This is a great technical question that touches on both software engineering best practices and the specific needs of AI agent frameworks.
 
 Type annotations have evolved from optional documentation to architectural foundations in AI agent development, enabling 
 - automatic schema generation, 
@@ -64,11 +80,11 @@ Python type annotations play a crucial role in AI agent development, especially 
     ```python
     from typing import List, Dict
     from pydantic import BaseModel
-
+    
     class WeatherQuery(BaseModel):
         location: str
         days: int = 1
-
+    
     def get_weather(query: WeatherQuery) -> Dict[str, any]:
         """Get weather information for a location"""
         # Implementation here
@@ -81,26 +97,26 @@ Python type annotations play a crucial role in AI agent development, especially 
     ```python
     from dataclasses import dataclass
     from typing import Optional
-
+    
     @dataclass
     class AgentMessage:
         content: str
         sender: str
         message_type: str
         metadata: Optional[Dict[str, any]] = None
-
+    
     def process_agent_response(message: AgentMessage) -> AgentMessage:
         # Framework knows exactly what structure to expect
         pass
     ```
-The framework can automatically generate OpenAPI schemas or function calling specifications from these annotations, which LLMs need to understand how to invoke tools correctly.
+    The framework can automatically generate OpenAPI schemas or function calling specifications from these annotations, which LLMs need to understand how to invoke tools correctly.
 
 3. LangGraph State Management: LangGraph uses typed state objects to manage data flow through graph nodes.
 
     ```python
     from typing import TypedDict, List
     from langgraph.graph import StateGraph
-
+    
     class AgentState(TypedDict):
         messages: List[str]
         current_step: str
@@ -114,11 +130,12 @@ The framework can automatically generate OpenAPI schemas or function calling spe
             "context": state["context"]
         }
     ```
+    
 4. Runtime Validation and Error Prevention: Type annotations enable runtime validation libraries like Pydantic to catch errors early:
 
     ```python
     from pydantic import BaseModel, validator
-
+    
     class LLMResponse(BaseModel):
         reasoning: str
         confidence: float
@@ -133,7 +150,7 @@ The framework can automatically generate OpenAPI schemas or function calling spe
 
 5. LLM Function Calling Integration: Modern LLMs support function calling, and frameworks automatically convert type annotations to JSON schemas:
 
-    ```python
+    ```pyhton
     def search_database(
         query: str,
         filters: Dict[str, str],
@@ -141,7 +158,7 @@ The framework can automatically generate OpenAPI schemas or function calling spe
     ) -> List[Dict[str, any]]:
         """Search database with specified filters"""
         pass
-
+    
     # Framework auto-generates:
     # {
     #   "name": "search_database",
@@ -183,6 +200,24 @@ I am using the following version of Python to create this post:
 
 
 Current project settings are:
+
+    pyproject.tom is 
+     {
+        "project": {
+            "name": "python",
+            "version": "0.1.0",
+            "description": "Add your description here",
+            "readme": "README.md",
+            "requires-python": ">=3.12.11",
+            "dependencies": [
+                "aiohttp>=3.12.15",
+                "ipykernel>=6.30.1",
+                "jupyter>=1.1.1",
+                "pydantic>=2.11.7"
+            ]
+        }
+    }
+
 
 Load the API keys:
 
@@ -1167,35 +1202,6 @@ returned_rectangle = render_shape(rectangle) # Type: Rectangle
 
 
 ## Examples
-Thease two examples are modified versions of the "Building Effective Agents with LangGraph"[^5] video. Here is the project configuration in the pyproject.tom file:
-
-
-```json
-{
-    "project": {
-        "name": "learn-langgraph",
-        "version": "0.1.0",
-        "description": "Add your description here",
-        "readme": "README.md",
-        "requires-python": ">=3.12.11",
-        "dependencies": [
-            "email-validator>=2.3.0",
-            "instructor>=1.11.2",
-            "ipykernel>=6.30.1",
-            "jupyter>=1.1.1",
-            "langchain-openai>=0.3.32",
-            "langgraph>=0.6.6",
-            "langgraph-cli[inmem]>=0.4.1",
-            "pydantic-ai>=1.0.1",
-            "python-dotenv>=1.1.1"
-        ]
-    }
-}
-```
-
-
-
-### 1st Example
 The simplest example of using PyDantic model in LangGraph. Schema for the structured model:
 
 
@@ -1213,7 +1219,7 @@ class SearchQuery(BaseModel):
 
 ```
 
-In the above code, the model is `SearchQuery` created with PyDantic. Augment the LLM with schema for structured output by binding the Schema to LLM:
+In the above code, the model is `SearcjQuery` created with PyDantic. Augment the LLM with schema for structured output by binding the Schema to LLM:
 
 
 ```python
@@ -1232,7 +1238,6 @@ print(f'{output.query =}'
     output.justification ='The user is traveling and needs to know the capital city of France, which is a common travel-related query.'
 
 
-### 2nd Example 
 This is the second example, to create a improved poem:
 
 
@@ -1311,8 +1316,6 @@ When you debug in the LangSmit:
 [^3]: [5. Type Annotations \| Python in a Nutshell, 4th Edition](https://learning.oreilly.com/library/view/python-in-a/9781098113544/ch05.html#other_type_checkers){:target="_blank"}
 
 [^4]: [pydantic/pydantic: Data validation using Python type hints](https://github.com/pydantic/pydantic){:target="_blank"}
-
-[^5]:[Building Effective Agents with LangGraph](https://youtu.be/aHCDrAbH_go?si=FCW97paAzUSGz0-0){:target="_blank"}
 
 [course_1]: https://learn.deeplearning.ai/accomplishments/3b751958-2e9b-4d13-a568-00d972faadb2?usp=sharing "Pydantic for LLM Workflows - DeepLearning.AI"
 
