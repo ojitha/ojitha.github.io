@@ -1,6 +1,6 @@
 ---
 title: "ML in Python"
-description: "TBC"
+description: "Deep learning & Machine learning in Python using scikit-learn & PyTroch. Example implemented using Iris Dataset."
 date: 2026-11-29 00:00:00 +1100
 # last_modified_at: 2026-11-18 00:00:00 +1100   # uncomment when you revise the post
 
