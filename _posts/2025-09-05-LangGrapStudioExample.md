@@ -1,71 +1,61 @@
 ---
+title: "AI Agent testing with LangGraph"
+description: "LangGraph/LangChain AI Agents are in the flow of graph-based architectures. Visual debugging and testing are the challenge. A tool like LangSmith is helpful."
+date: 2025-09-07
+# last_modified_at: 2026-11-17 00:00:00 +1100  
+
+# ── Taxonomy (categories feed the URL, so don't change them) ──
 layout: post
-title:  AI Agent testing with LangGraph
-date:   2025-09-07
 categories: [AI, LangChain, LangGraph]
+tags: []
+
+# ── Social / SEO image (og:image, twitter:image) ────────────
+image:
+  path: https://i.ytimg.com/vi/XdVEsNl8whk/maxresdefault.jpg
+  width: 1280
+  height: 720
+  alt: "LangChain Agent on Bedrock video thumbnail"
+excerpt: |-
+  <div class="image-text-container">
+  <div class="image-column">
+  <img src="https://i.ytimg.com/vi/XdVEsNl8whk/mqdefault.jpg" alt="LangChain Agent on Bedrock video thumbnail" width="320" height="180" loading="lazy" decoding="async">
+  </div>
+  <div class="text-column">
+  <p><p>How to build, test, and deploy sophisticated <strong>AI agents</strong> using <strong>LangGraph</strong> and <strong>LangChain</strong>. It explains the implementation of <strong>graph-based architectures</strong> that mirror human reasoning, manage state securely with Python typing, and bind custom tools like weather retrieval and mathematical calculations. The documentation highlights the importance of <strong>visual debugging</strong> through LangSmith and LangGraph Studio to track decision-making steps and conversation history effectively. Furthermore, it outlines robust testing strategies for validating agent capabilities against diverse queries like calculations and web searches. Finally, the text transitions into <strong>production considerations</strong>, emphasising scalability, security hardening, asynchronous execution, and observability for enterprise readiness.</p></p>
+  </div>
+  </div>
+mermaid: true
+maths: false
 typora-root-url: /Users/ojitha/GitHub/ojitha.github.io
-typora-copy-images-to: ../assets/images/${filename}
+typora-copy-images-to: ../../blog/assets/images/${filename}
 ---
-
-<style>
-/* Styles for the two-column layout */
-.image-text-container {
-    display: flex; /* Enables flexbox */
-    flex-wrap: wrap; /* Allows columns to stack on small screens */
-    gap: 10px; /* Space between the image and text */
-    align-items: left; /* Vertically centers content in columns */
-    margin-bottom: 20px; /* Space below this section */
-}
-
-.image-column {
-    flex: 1; /* Allows this column to grow */
-    min-width: 150px; /* Minimum width for the image column before stacking */
-    max-width: 20%; /* Maximum width for the image column to not take up too much space initially */
-    box-sizing: border-box; /* Include padding/border in element's total width/height */
-}
-
-.text-column {
-    flex: 2; /* Allows this column to grow more (e.g., twice as much as image-column) */
-    min-width: 300px; /* Minimum width for the text column before stacking */
-    box-sizing: border-box;
-}
-
-</style>
-
-<div class="image-text-container">
-    <div class="image-column">
-        <img src="/assets/images/2025-09-05-LangGrapStudioExample/langgraph_testing_sketch.svg" alt="LangGraph Testing Sketch" width="150" height="150">
-    </div>
-    <div class="text-column">
-<p>
- The comprehensive testing framework demonstrates local validation strategies using detailed conversation history analysis, where each message type, tool call, and state transition is meticulously tracked and displayed for debugging purposes. The implementation showcases systematic test coverage across multiple agent capabilities including weather retrieval, mathematical calculations, web search, and state management, ensuring robust validation of tool selection logic and parameter handling. This testing methodology ensures that AI agents maintain transparency, reliability, and predictable behavior while scaling from development prototypes to production-ready systems with confidence in their decision-making processes.
-</p>
-    </div>
-</div>
 
 <!--more-->
 
-📝 source: [Jupyter Notebook](https://github.com/ojitha/learn-langgraph/blob/main/aiagents/2025-09-05-LangGrapStudioExample.ipynb){:target="_blank"}
+{% assign summary = page.excerpt | split: '<div class="text-column">' | last | split: '</div>' | first | strip %}
+{% include video-summary.html id="XdVEsNl8whk" content=summary %}
+
+📝 source: [Jupyter Notebook](https://github.com/ojitha/learn-langgraph/blob/main/blogs/2025-09-05-LangGrapStudioExample.ipynb){:target="_blank"}
 
 ------
 
 * TOC
 {:toc}
-------
+
 
 ## Introduction
 
 The architecture demonstrated in this guide showcases how modern AI agents can be constructed using a graph-based approach that mirrors human cognitive processes. 
 
-> Rather than relying on simple prompt-response patterns, this system implements a sophisticated workflow where the agent can reason about problems, select appropriate tools, execute actions, and synthesize results into coherent responses.
+> Rather than relying on simple prompt-response patterns, this system implements a sophisticated workflow where the agent can reason about problems, select appropriate tools, execute actions, and synthesise results into coherent responses.
 {:.green}
 
-As explained in the pervious post[^1], LangGraph Studio revolutionizes AI agent testing through visual debugging capabilities that provide real-time execution monitoring and interactive workflow visualization, enabling developers to trace every decision-making step. The visual debugging interface enables rapid identification of reasoning inefficiencies, unexpected behaviors, and optimization opportunities that would be difficult to detect through traditional logging approaches. 
+As explained in the previous post[^1], LangGraph Studio revolutionizes AI agent testing with visual debugging capabilities that provide real-time execution monitoring and interactive workflow visualization, enabling developers to trace every decision-making step. The visual debugging interface enables rapid identification of reasoning inefficiencies, unexpected behaviors, and optimization opportunities that are difficult to detect with traditional logging. 
 
 ![png](/assets/images/2025-09-05-LangGrapStudioExample/debugging_tracing.jpg){: width="50%" height="50%" }
 
 
-LangSmith integration provides specialized AI-focused monitoring with detailed tracing of reasoning steps, token usage analysis, and conversation quality metrics for production deployments. 
+LangSmith integration provides specialised AI-focused monitoring with detailed tracing of reasoning steps, token usage analysis, and conversation quality metrics for production deployments. 
 
 ### Graph-Based Agent Architecture
 
