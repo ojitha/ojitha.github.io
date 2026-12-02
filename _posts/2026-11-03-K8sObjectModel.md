@@ -1,25 +1,44 @@
 ---
+title: "Kubernetes on Raspberry Pi 5: Part 2 - Object Model"
+description: "Kubernetes object model on a Raspberry Pi 5 cluster: namespaces, Pods, labels, ReplicaSets, Deployments, rolling updates, rollbacks and Service discovery."
+date: 2026-11-03 00:00:00 +1100
+# last_modified_at: 2026-11-18 00:00:00 +1100   # uncomment when you revise the post
+
+# ── Taxonomy (categories feed the URL, so don't change them) ──
 layout: post
-title:  'Kubernetes on Raspberry Pi 5 : Part 2 - Object Model'
-date:   2026-11-03
 categories: [Kubernetes]
+tags: [Raspberry Pi 5, kubectl, Pods, ReplicaSets, Deployments, Rolling Updates, Services, CoreDNS]
+
+# ── Social / SEO image (og:image, twitter:image) ────────────
+image:
+  path: https://i.ytimg.com/vi/ppfWokGkeMg/maxresdefault.jpg
+  width: 1280
+  height: 720
+  alt: "Kubernetes on Raspberry Pi 5: Part 2 - Object Model video thumbnail"
+excerpt: |-
+  <div class="image-text-container">
+  <div class="image-column">
+  <img src="https://i.ytimg.com/vi/ppfWokGkeMg/mqdefault.jpg" alt="Kubernetes on Raspberry Pi 5: Part 2 video thumbnail" width="320" height="180" loading="lazy" decoding="async">
+  </div>
+  <div class="text-column">
+  <p>Running workloads on a Kubernetes cluster means working with its declarative <strong>Object Model</strong> rather than starting containers by hand. Using the 4-node <strong>Raspberry Pi 5</strong> cluster from Part 1, this guide explains how the control plane reconciles each object's <code>spec</code> (desired state) with its <code>status</code> (actual state). It covers the core building blocks: <strong>nodes</strong>, <strong>namespaces</strong>, <strong>Pods</strong>, <strong>labels</strong> and label selectors, <strong>ReplicaSets</strong> and <strong>Deployments</strong>. You will scale ReplicaSets, run <strong>RollingUpdate</strong> image upgrades, inspect revisions and roll back with <code>kubectl rollout undo</code>. A Redis and Nginx application then shows internal <strong>Service discovery</strong> through <strong>CoreDNS</strong>, NodePort access, and load balancing across endpoints by <strong>kube-proxy</strong>. The guide finishes with <code>kubectl exec</code>, <code>kubectl logs</code> and <code>kubectl cp</code> for debugging containers.</p>
+  </div>
+  </div>
 mermaid: true
-maths: true
+maths: false
 typora-root-url: /Users/ojitha/GitHub/ojitha.github.io
 typora-copy-images-to: ../../blog/assets/images/${filename}
 ---
 
-<p>The provided text details the core <strong>Object Model</strong> and API abstractions of <strong>Kubernetes</strong> within the context of a 4-node <strong>Raspberry Pi 5</strong> cluster. It explains how the control plane continuously reconciles the actual state with the desired state specified in declarative <strong>YAML</strong> or JSON manifests. Furthermore, the material breaks down essential architectural building blocks such as <strong>nodes</strong>, <strong>namespaces</strong>, <strong>pods</strong>, <strong>labels</strong>, <strong>replica sets</strong>, and <strong>deployments</strong>. Practical operations are also demonstrated, including how to handle rolling updates, configure internal service discovery, and troubleshoot container environments using <strong>kubectl</strong>.</p>
-
 <!--more-->
 
+{% assign summary = page.excerpt | split: '<div class="text-column">' | last | split: '</div>' | first | strip %}
+{% include video-summary.html id="ppfWokGkeMg" content=summary %}
 
-
-------
 
 * TOC
 {:toc}
-------
+
 
 ## Introduction
 
@@ -196,8 +215,8 @@ kubectl get namespaces
 
 
 
-> **Good practice:** Create additional Namespaces to isolate users, teams, applications, or tiers. 
-{:.ok}
+> Create additional Namespaces to isolate users, teams, applications, or tiers. 
+{:.ok data-label="Best practice"}
 
 **Limiting resources**
 - **Resource quotas**[^3] limit the total resources consumed within a Namespace.
