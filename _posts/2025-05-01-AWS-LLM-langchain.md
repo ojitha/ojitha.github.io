@@ -1,59 +1,43 @@
 ---
-layout: post
-title:  LangChain for AWS Bedrock
+title: "LangChain for AWS Bedrock"
+description: "Build AI with LangChain and Amazon Bedrock using foundation models, prompt templates, embeddings, memory, document loaders, chains, to create context aware agents. "
 date:   2025-05-01
+# last_modified_at: 2026-11-18 00:00:00 +1100   # uncomment when you revise the post
+
+# ── Taxonomy (categories feed the URL, so don't change them) ──
+layout: post
 categories: [AI, AWS, LangChain]
-toc: true
+tags: [Boto3, Bedrock]
+
+video_id: "YFbathRs1ZY"
+video_alt: "Build with Amazon Bedrock foundation models"
+
+# ── Social / SEO image (og:image, twitter:image) ────────────
+image:
+  path: https://i.ytimg.com/vi/YFbathRs1ZY/maxresdefault.jpg
+  width: 1280
+  height: 720
+  alt: "Amazon Bedrock foundation models use with Boto 3"
+excerpt: |-
+  <div class="image-text-container">
+  <div class="image-column">
+  <img src="https://i.ytimg.com/vi/YFbathRs1ZY/mqdefault.jpg" alt="AWS Bedrock Foundation Models video thumbnail" width="320" height="180" loading="lazy" decoding="async">
+  </div><div class="text-column">
+    <p>The provided text demonstrates how to integrate <strong>LangChain</strong> with <strong>Amazon Bedrock</strong> foundation models to build advanced artificial intelligence applications. It highlights essential framework components such as <strong>models</strong>, <strong>prompt templates</strong>, <strong>indexes</strong>, and <strong>memory</strong> mechanisms that enable conversational context. Developers can leverage <strong>vector stores</strong> and <strong>document loaders</strong> to manage external data effectively, facilitating semantic search and retrieval-augmented generation. Furthermore, the source illustrates practical Python code examples utilising <strong>Boto3</strong> and various chat models to generate accurate, context-aware responses. Ultimately, the material serves as a comprehensive guide for establishing development environments and executing complex <strong>chains</strong> and <strong>agents</strong> within the <strong>AWS</strong> ecosystem.</p>
+  </div></div>
+mermaid: true
+maths: false
 typora-root-url: /Users/ojitha/GitHub/ojitha.github.io
-typora-copy-images-to: ../assets/images/${filename}
+typora-copy-images-to: ../../blog/assets/images/${filename}
 ---
-
-<style>
-/* Styles for the two-column layout */
-.image-text-container {
-    display: flex; /* Enables flexbox */
-    flex-wrap: wrap; /* Allows columns to stack on small screens */
-    gap: 20px; /* Space between the image and text */
-    align-items: center; /* Vertically centers content in columns */
-    margin-bottom: 20px; /* Space below this section */
-}
-
-.image-column {
-    flex: 1; /* Allows this column to grow */
-    min-width: 250px; /* Minimum width for the image column before stacking */
-    max-width: 40%; /* Maximum width for the image column to not take up too much space initially */
-    box-sizing: border-box; /* Include padding/border in element's total width/height */
-}
-
-.text-column {
-    flex: 2; /* Allows this column to grow more (e.g., twice as much as image-column) */
-    min-width: 300px; /* Minimum width for the text column before stacking */
-    box-sizing: border-box;
-}
-
-
-</style>
-
-<div class="image-text-container">
-    <div class="image-column">
-        <img src="/assets/images/2025-05-01-AWS-LLM-langchain/AWS_LC_cartoon.png" alt="ADFS SSO for Kibana Diagram">
-    </div>
-    <div class="text-column">
-This second part describes how to integrate LangChain with AWS Bedrock to build AI applications. It covers the implementation of AWS Bedrock with Amazon Titan and Claude models, as well as key LangChain components, including prompt templates, embeddings, memory, and chains. Code examples demonstrate everything from basic model invocation to creating conversational agents with memory, perfect for developers building production AI solutions.
-    </div>
-</div>
-
-📚 The [first part]({% post_url 2025-04-27-AWS-LLM-Basics %}) explained the LLM basics of AWS Bedrock.
 
 <!--more-->
 
-------
+{% assign summary = page.excerpt | split: '<div class="text-column">' | last | split: '</div>' | first | strip %}
+{% include video-summary.html id=page.video_id content=summary %}
 
 * TOC
 {:toc}
-------
-
-:open_file_folder: [source](https://github.com/ojitha/learn-bedrock){:target="_blank"}
 
 ## LangChain
 
