@@ -35,7 +35,7 @@ typora-copy-images-to: ../../blog/assets/images/${filename}
 
 <div class="image-text-container">
     <div class="image-column">
-        <img src="/assets/images/2025-08-29-BedrockLangGraph/agentic_ai_logo.svg" alt="Scala basics" width="150" height="150">
+        <img src="https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-08-29-BedrockLangGraph/agentic_ai_logo.svg" alt="Scala basics" width="150" height="150">
     </div>
     <div class="text-column">
 <p>This implementation demonstrates building Multi-Agent RAG systems using AWS Bedrock's Amazon Large Language Models (LLMs) integrated with LangGraph for intelligent document processing (IDP). The system implements document relevance grading using the Titan Express LLM and integrates the Chroma vector database with Amazon Titan embeddings for semantic search, and processes articles into optimised chunks for RAG performance. LangGraph's workflow orchestration creates adaptive AI agents that automatically retry and transform queries up to 3 times with sophisticated conditional routing logic based on document relevance scores. The multi-agent architecture utilises specialised Bedrock models for answer generation, document grading, and query rewriting, creating a production-ready system with LangChain Expression Language (LCEL) integration for seamless component chaining.</p>
@@ -670,7 +670,7 @@ graph.
 LangGraph represents agent workflows as graphs. Nodes and Edges depict the flow of control and data.
 For example, we are going to buid the following LangGraph:
 
-![Example LangGraph to build](/assets/images/2025-08-29-BedrockLangGraph/Example_LangGraph_to_build.png)
+![Example LangGraph to build](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-08-29-BedrockLangGraph/Example_LangGraph_to_build.png)
 
 In shown in the above Grap:
 

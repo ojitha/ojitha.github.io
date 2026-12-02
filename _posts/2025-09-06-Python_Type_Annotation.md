@@ -1301,13 +1301,13 @@ graph = workflow.compile()
 
 
     
-![png](/assets/images/2025-09-06-Python_Type_Annotation/fig_0.png)
+![png](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-09-06-Python_Type_Annotation/fig_0.png)
     
 
 
 When you debug in the LangSmit:
 
-![TypedDict use for the state management](/assets/images/2025-09-06-Python_Type_Annotation/TypedDic_State_in_LangGraph.jpg)
+![TypedDict use for the state management](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-09-06-Python_Type_Annotation/TypedDic_State_in_LangGraph.jpg)
 
 [^1]: [Function Tools - Pydantic AI](https://ai.pydantic.dev/tools/){:target="_blank"}
 

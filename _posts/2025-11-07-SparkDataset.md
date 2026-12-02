@@ -131,6 +131,19 @@ erDiagram
 
 
 
+Following code initialises a local Apache Spark session for the notebook:
+
+- Imports Spark SQL APIs and logging classes.
+- Reduces log output from Spark and Akka.
+- Creates or reuses a `SparkSession` using `NotebookSparkSession`.
+- Configures local execution, memory, networking, and disables the progress bar.
+- Evaluates `spark` so the notebook UI widget remains visible.
+- Sets Spark logging to `ERROR`.
+- Imports implicit conversions, enabling methods such as `.toDS()` and column expressions like `$"movieId"`.
+- Prints the Spark version and UI address.
+
+The placeholder contains only a comment, so no additional code is required there.
+
 Let's define the Case class
 
 

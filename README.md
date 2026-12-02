@@ -226,3 +226,13 @@ To explain each badge under the block, write a list straight after it and tag th
 - The list has to come right after the code block (or its listing caption), with nothing else in between.
 - If there's no marked block above, the items are lettered A, B, C… in order.
 - Bulleted (`-`) and numbered (`1.`) lists both work.
+
+## Local Trigger
+To auatomatically update:
+
+```bash
+~/workspace/blogwatch/watch-ml-in-python.sh \
+  ~/Github/LLMTuning/blogs/2026-11-29-MLInPython.ipynb \
+  llmtuning
+
+```

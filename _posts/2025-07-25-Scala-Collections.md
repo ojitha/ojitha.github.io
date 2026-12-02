@@ -36,7 +36,7 @@ typora-copy-images-to: ../assets/images/${filename}
 
 <div class="image-text-container">
     <div class="image-column">
-        <img src="/assets/images/2025-07-25-Scala-Collections/Scala_Collections.png" alt="Scala basics" width="150" height="150">
+        <img src="https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-07-25-Scala-Collections/Scala_Collections.png" alt="Scala basics" width="150" height="150">
     </div>
     <div class="text-column">
 <p>Explores the powerful Scala Collections library, detailing immutable and mutable collection types like Lists, Sets, and Maps, along with their common operations for efficient data manipulation. Understand the benefits of immutability and the flexibility of mutable collections in Scala for building robust applications. This guide highlights essential tools for any Scala developer working with structured data.</p>
@@ -106,27 +106,27 @@ Big O notation describes the upper bound of an algorithm's running time or space
 
 -   **Constant Time:** $$O(1)$$ — Operation takes the same time regardless of input size. Eg: Array access, hash table lookup.
 
-![Constant Time](/assets/images/2025-07-25-Scala-Collections/big_O_constant_Time.png){: width="30%" height="30%"}
+![Constant Time](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-07-25-Scala-Collections/big_O_constant_Time.png){: width="30%" height="30%"}
 
 -   **Logarithmic Time:** $$O(\log n)$$ — Time grows logarithmically with input size. Eg: Binary search, balanced tree operations.
 
-![Logarithmic_Time](/assets/images/2025-07-25-Scala-Collections/Logarithmic_Time.png){: width="30%" height="30%"}
+![Logarithmic_Time](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-07-25-Scala-Collections/Logarithmic_Time.png){: width="30%" height="30%"}
 
 -   **Linear Time:** $$O(n)$$ — Time grows proportionally with input size. Eg: Linear search, array traversal.
 
-![Linear Time](/assets/images/2025-07-25-Scala-Collections/Linear_Time.png){: width="30%" height="30%"}
+![Linear Time](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-07-25-Scala-Collections/Linear_Time.png){: width="30%" height="30%"}
 
 -   **Linearithmic Time:** $$O(n \log n)$$ — Common in efficient sorting algorithms. Eg: Merge sort, heap sort, quick sort (average).
 
-![Linearithmic Time](/assets/images/2025-07-25-Scala-Collections/Linearithmic_Time.png){: width="30%" height="30%"}
+![Linearithmic Time](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-07-25-Scala-Collections/Linearithmic_Time.png){: width="30%" height="30%"}
 
 -   **Quadratic Time:** $$O(n^2)$$ — Time grows with the square of input size. Eg: Bubble sort, selection sort, nested loops.
 
-![Quadratic Time](/assets/images/2025-07-25-Scala-Collections/Quadratic_Time.png){: width="30%" height="30%"}
+![Quadratic Time](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-07-25-Scala-Collections/Quadratic_Time.png){: width="30%" height="30%"}
 
 -   **Exponential Time:** $$O(2^n)$$ — Time doubles with each additional input element. Eg: Recursive fibonacci, traveling salesman (brute force).
 
-<!-- ![Exponential Time](/assets/images/2025-07-25-Scala-Collections/Exponential_Time.png){: width="30%" height="30%"} -->
+<!-- ![Exponential Time](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-07-25-Scala-Collections/Exponential_Time.png){: width="30%" height="30%"} -->
 
 For example, searching for an element in a `List` is $$O(n)$$, while accessing an element by index in a `Vector` is $$O(1)$$.
 

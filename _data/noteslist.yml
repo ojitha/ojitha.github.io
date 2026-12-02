@@ -1,8 +1,8 @@
 docs_list_title: 
 docs:
 
-# - title: AI
-#   url: ai.html
+- title: AI
+  url: ai.html
 
 - title: Data Engineering
   url: dataengineering.html

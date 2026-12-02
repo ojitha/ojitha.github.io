@@ -52,7 +52,7 @@ The architecture demonstrated in this guide showcases how modern AI agents can b
 
 As explained in the previous post[^1], LangGraph Studio revolutionizes AI agent testing with visual debugging capabilities that provide real-time execution monitoring and interactive workflow visualization, enabling developers to trace every decision-making step. The visual debugging interface enables rapid identification of reasoning inefficiencies, unexpected behaviors, and optimization opportunities that are difficult to detect with traditional logging. 
 
-![png](/assets/images/2025-09-05-LangGrapStudioExample/debugging_tracing.jpg){: width="50%" height="50%" }
+![png](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-09-05-LangGrapStudioExample/debugging_tracing.jpg){: width="50%" height="50%" }
 
 
 LangSmith integration provides specialised AI-focused monitoring with detailed tracing of reasoning steps, token usage analysis, and conversation quality metrics for production deployments. 
@@ -275,7 +275,7 @@ The compilation process performs comprehensive validation of the graph structure
 
 
     
-![png](/assets/images/2025-09-05-LangGrapStudioExample/fig_0.png)
+![png](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2025-09-05-LangGrapStudioExample/fig_0.png)
     
 
 

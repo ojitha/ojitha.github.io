@@ -11,14 +11,14 @@ tags: [Raspberry Pi 5, Ubuntu 24.04, containerd, Flannel, CoreDNS, Helm]
 
 # ── Social / SEO image (og:image, twitter:image) ────────────
 image:
-  path: https://i.ytimg.com/vi/nLQrcCJEeGg/maxresdefault.jpg
+  path: https://i.ytimg.com/vi/ppfWokGkeMg/maxresdefault.jpg
   width: 1280
   height: 720
   alt: "Kubernetes on Raspberry Pi 5: Part 1 - Cluster video thumbnail"
 excerpt: |-
   <div class="image-text-container">
   <div class="image-column">
-  <img src="https://i.ytimg.com/vi/nLQrcCJEeGg/mqdefault.jpg" alt="Kubernetes on Raspberry Pi 5: Part 1 video thumbnail" width="320" height="180" loading="lazy" decoding="async">
+  <img src="https://i.ytimg.com/vi/ppfWokGkeMg/mqdefault.jpg" alt="Kubernetes on Raspberry Pi 5: Part 1 video thumbnail" width="320" height="180" loading="lazy" decoding="async">
   </div>
   <div class="text-column">
   <p>To set up an automated deployment workflow, a <strong>Kubernetes cluster</strong> is first established using <strong>Kind</strong>, containing both a control plane and a worker node. Next, <strong>ArgoCD</strong> is installed via <strong>Helm</strong> inside a designated namespace to oversee the GitOps synchronization process. An application container is then built using a <strong>Python Streamlit</strong> image, tested locally, and pushed to <strong>Docker Hub</strong> for remote accessibility. Following this, an <strong>ArgoCD Application resource</strong> is configured to link the cluster with a GitHub repository containing the deployment manifests. Finally, the application is successfully synchronized and deployed onto the cluster, where port-forwarding and cluster management commands are utilised to verify its health and operational status.</p>
@@ -33,7 +33,7 @@ typora-copy-images-to: ../../blog/assets/images/${filename}
 <!--more-->
 
 {% assign summary = page.excerpt | split: '<div class="text-column">' | last | split: '</div>' | first | strip %}
-{% include video-summary.html id="nLQrcCJEeGg" content=summary %}
+{% include video-summary.html id="ppfWokGkeMg" content=summary %}
 
 * TOC
 {:toc}
