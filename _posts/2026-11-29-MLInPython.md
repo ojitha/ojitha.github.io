@@ -403,7 +403,7 @@ sns.pairplot(iris_df, hue='target', height=1.2)
 
 
     
-![png](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2026-11-29-MLInPython/fig_1.png)
+![png](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2026-11-29-MLInPython/fig_16_1.png)
     
 
 
@@ -585,6 +585,7 @@ flowchart TD
     E --> H[Numerical]
     F --> I[Groups]
 ```
+{: #fig-ml-conceptual-architecture caption="Machine Learning Conceptual Architecture"}
 
 For example, you can analyse the Iris dataset with Pandas: 
 
@@ -999,6 +1000,7 @@ Where:
 
 The weight determines the slope of the line, while the bias determines its vertical intercept.
 
+<div id="fig-single-neuron" caption="Computational structure of a single linear neuron">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%" role="img" aria-label="Single neuron architecture">
   <defs>
     <marker id="neuron-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
@@ -1024,8 +1026,7 @@ The weight determines the slope of the line, while the bias determines its verti
     <text x="550" y="190">Prediction</text>
   </g>
 </svg>
-
-*Figure: Computational structure of a single linear neuron.*
+</div>
 
 The objective of learning is to determine the values of $w$ and $b$ that produce the best-fitting line for the observed data.
 
@@ -1759,9 +1760,9 @@ loss_curve_fig.set_label("Training_loss_curve")
 ```
 
 
-    
-![png](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2026-11-29-MLInPython/Training_loss_curve.png)
-    
+![Training loss](https://raw.githubusercontent.com/ojitha/blog/master/assets/images/2026-11-29-MLInPython/fig-training-loss.png){: #fig-training-loss caption="Training loss"}
+
+
 
 
 #### Inference

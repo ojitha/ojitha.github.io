@@ -103,12 +103,47 @@ eqn: { label: 'Equation', pos: 'below' },
 
 ### Posts converted from notebooks
 
-Posts synced from sibling repos by `make` are converted with `jupyter nbconvert`, which puts a blank line between notebook cells. kramdown attaches an attribute list that follows a blank line to the *next* block, so:
+Register a notebook once by adding its filename without `.ipynb` to the `posts` list in `makefiles/<section>.mk`. The project's `blogs/Makefile` selects that section. Both local conversion and site publication use its list.
 
-- Put the attribute list in the **same Markdown cell** as the table or image. This works.
-- An attribute list in its own cell (for example, under a code cell or a plot output) tags the wrong element. Captioning code cells and outputs needs a post-processing step in the sibling repo's Makefile that removes the blank line before a `{: #fig-…}`/`{: #tbl-…}`/`{: #lst-…}` line. That step isn't implemented yet.
+| Run from | Command | Result |
+|---|---|---|
+| `ojitha.github.io/` | `make` | Build all registered posts and copy their Markdown into `_posts/`. |
+| `ojitha.github.io/` | `make SECTION=onto` | Build and copy only the Ontology posts. |
+| `<project>/blogs/` | `make` or `make <post>.md` | Write Markdown beside every listed notebook or just the named notebook. |
+| `ojitha.github.io/` | `make sync-onto-notebooks` | Copy the listed Ontology source notebooks into `assets/notebooks/learn-onto/`. |
+
+Ontology currently lists only `2026-12-06-OntoIntro` in `makefiles/onto.mk`. To include another notebook in its local build, site publication, and source sync, add its stem there.
+
+All eight projects, including Kubernetes, use the Make rules, Python converter, figure helper, and Markdown template in `_blog_build/`. The converter runs nbconvert from `../notebooks/jupyter/.venv` relative to the site and applies the shared Markdown cleanup. Make skips up-to-date posts and rebuilds selected posts when their notebook, section file, or shared conversion files change.
+
+Both build entry points copy extracted images into the sibling `blog/assets/images/<post>/` directory. `BLOG_IMAGES_DIR` overrides that destination, and `BLOG_IMAGES_URL` controls the URL prefix written into Markdown. LLMTuning also keeps its site-relative `/assets` links.
+
+#### Cell tags and figure attributes
+
+- In every section, both `remove_input` and `remove_output` hide the code input and keep its saved output. A cell tagged only with `remove_cell` renders normally.
+- Keep an inline image and its figure attributes together in one Markdown cell.
+- For a code cell with one saved image output, start the next Markdown cell with `{: #fig-flow caption="Data flow"}`. This uses the caption as the Markdown image alt text, keeps the caption attribute, and exports a PNG as `fig-flow.png`. Use this convention in LLMTuning and LangGraph too. A Matplotlib label alone leaves nbconvert's default filename in effect unless the notebook already specifies an output filename.
+- Put a table’s `{: #tbl-…}` line below its last row. It can also start the next Markdown cell.
+- Put a listing or Mermaid figure’s attributes immediately before or after its fence. The converter removes blank lines introduced between the attributes and the fence, including at cell boundaries. Blank lines inside the fence are preserved.
 
 See `_posts/2026-11-10-NeovimMarkdownLab.md` for a worked example.
+
+#### Caption an inline SVG
+
+In a notebook Markdown cell, wrap the entire SVG in a `<div>` and give the wrapper a unique `id` starting with `fig-` and a `caption`. Close the wrapper before the next paragraph. The site's caption script skips IDs inside SVG drawings and uses the wrapper to place the numbered caption immediately below the diagram.
+
+```html
+<div id="fig-single-neuron" caption="Computational structure of a single linear neuron">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230"
+       role="img" aria-label="Single neuron architecture">
+    <!-- Place the SVG drawing here. -->
+  </svg>
+</div>
+
+The objective of learning is to determine the values of the weight and bias.
+```
+
+Refer to the diagram elsewhere in the post with `[Figure](#fig-single-neuron)`.
 
 ## Callout boxes
 
