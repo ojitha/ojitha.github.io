@@ -51,7 +51,9 @@ def convert(source, images_dir, image_url, site_asset_links):
             sys.executable, '-m', 'nbconvert', str(prepared), '--to=markdown',
             f'--template-file={template}', f'--output-dir={stage}',
             '--HTMLExporter.sanitize_html=true',
-            "--TagRemovePreprocessor.remove_input_tags=['remove_input','remove_output']",
+            "--TagRemovePreprocessor.remove_cell_tags=['skip_markdown']",
+            "--TagRemovePreprocessor.remove_input_tags=['remove_input']",
+            "--TagRemovePreprocessor.remove_all_outputs_tags=['remove_output']",
             '--NbConvertApp.output_files_dir=./nbconvert-assets',
             '--ExtractOutputPreprocessor.output_filename_template=fig_{cell_index}_{index}{extension}',
         ], cwd=source.parent.parent, check=True)

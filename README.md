@@ -120,7 +120,7 @@ Both build entry points copy extracted images into the sibling `blog/assets/imag
 
 #### Cell tags and figure attributes
 
-- In every section, both `remove_input` and `remove_output` hide the code input and keep its saved output. A cell tagged only with `remove_cell` renders normally.
+- In every section, `remove_input` shows only the cell’s saved output, and `remove_output` shows only its code. Using both tags hides both from the exported Markdown. Use `skip_markdown` to omit a whole cell, including any saved output. A cell tagged only with `remove_cell` renders normally.
 - Keep an inline image and its figure attributes together in one Markdown cell.
 - For a code cell with one saved image output, start the next Markdown cell with `{: #fig-flow caption="Data flow"}`. This uses the caption as the Markdown image alt text, keeps the caption attribute, and exports a PNG as `fig-flow.png`. Use this convention in LLMTuning and LangGraph too. A Matplotlib label alone leaves nbconvert's default filename in effect unless the notebook already specifies an output filename.
 - Put a table’s `{: #tbl-…}` line below its last row. It can also start the next Markdown cell.
