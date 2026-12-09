@@ -37,7 +37,7 @@ def finish_markdown(text, image_url, stem, site_asset_links):
     return attach_block_attributes(''.join(lines))
 
 
-def convert(source, images_dir, image_url, site_asset_links):
+def convert(source, images_dir, image_url, site_asset_links, markdown_filters=()):
     source = source.resolve()
     template = Path(__file__).with_name('custom_markdown.tpl').resolve()
     notebook = json.loads(source.read_text())
@@ -58,8 +58,12 @@ def convert(source, images_dir, image_url, site_asset_links):
             '--ExtractOutputPreprocessor.output_filename_template=fig_{cell_index}_{index}{extension}',
         ], cwd=source.parent.parent, check=True)
         markdown = prepared.with_suffix('.md')
-        markdown.write_text(finish_markdown(markdown.read_text(), image_url.rstrip('/'),
-                                            source.stem, site_asset_links))
+        text = finish_markdown(markdown.read_text(), image_url.rstrip('/'),
+                               source.stem, site_asset_links)
+        for script in markdown_filters:
+            text = subprocess.run([script.resolve()], cwd=source.parent, input=text,
+                                  stdout=subprocess.PIPE, encoding='utf-8', check=True).stdout
+        markdown.write_text(text)
         assets = stage / 'nbconvert-assets'
         if assets.is_dir():
             destination = images_dir / source.stem
@@ -74,5 +78,7 @@ if __name__ == '__main__':
     parser.add_argument('images_dir', type=Path)
     parser.add_argument('image_url')
     parser.add_argument('--site-asset-links', action='store_true')
+    parser.add_argument('--markdown-filter', type=Path, action='append', default=[],
+                        help='Executable that filters Markdown on stdin/stdout (repeatable)')
     args = parser.parse_args()
-    convert(args.notebook, args.images_dir, args.image_url, args.site_asset_links)
+    convert(args.notebook, args.images_dir, args.image_url, args.site_asset_links, args.markdown_filter)

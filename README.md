@@ -116,6 +116,8 @@ Ontology currently lists only `2026-12-06-OntoIntro` in `makefiles/onto.mk`. To 
 
 All eight projects, including Kubernetes, use the Make rules, Python converter, figure helper, and Markdown template in `_blog_build/`. The converter runs nbconvert from `../notebooks/jupyter/.venv` relative to the site and applies the shared Markdown cleanup. Make skips up-to-date posts and rebuilds selected posts when their notebook, section file, or shared conversion files change.
 
+For project-specific cleanup, list executable scripts in the section file, for example `markdown_filters := Markdown/strip_command_prefixes.sh` in `makefiles/k8s.mk`. Paths are relative to the project's `blogs/` directory. After shared cleanup, each script reads Markdown from standard input and writes Markdown to standard output, in the order listed. Editing a script triggers a rebuild of its section. A failed filter stops publication of that post.
+
 Both build entry points copy extracted images into the sibling `blog/assets/images/<post>/` directory. `BLOG_IMAGES_DIR` overrides that destination, and `BLOG_IMAGES_URL` controls the URL prefix written into Markdown. LLMTuning also keeps its site-relative `/assets` links.
 
 #### Cell tags and figure attributes

@@ -21,7 +21,7 @@ $(foreach manifest,$(sections),$(eval include $(manifest) $(build_dir)section.mk
 .DELETE_ON_ERROR:
 .PHONY: all
 $(local_markdown): %.md: %.ipynb $(addprefix $(build_dir),rules.mk section.mk convert.py prepare_figures.py custom_markdown.tpl)
-	"$(venv)/bin/python" "$(build_dir)convert.py" "$<" "$(abspath $(BLOG_IMAGES_DIR))" "$(BLOG_IMAGES_URL)" $(asset_option)
+	"$(venv)/bin/python" "$(build_dir)convert.py" "$<" "$(abspath $(BLOG_IMAGES_DIR))" "$(BLOG_IMAGES_URL)" $(asset_option) $(filter_options)
 
 ifdef BLOG_SECTION
 all: $(local_markdown)

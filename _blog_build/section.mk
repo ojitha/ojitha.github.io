@@ -3,6 +3,9 @@ source_prefix := $(if $(BLOG_SECTION),,../$(project)/blogs/)
 markdown := $(addprefix $(source_prefix),$(addsuffix .md,$(posts)))
 local_markdown += $(markdown)
 $(markdown): $(manifest)
+section_filters := $(addprefix $(source_prefix),$(markdown_filters))
+$(markdown): $(section_filters)
+$(markdown): private filter_options := $(foreach script,$(section_filters),--markdown-filter "$(abspath $(script))")
 ifeq ($(site_asset_links),yes)
 $(markdown): private asset_option := --site-asset-links
 endif
@@ -27,3 +30,4 @@ endif
 
 site_asset_links :=
 sync_notebooks :=
+markdown_filters :=
