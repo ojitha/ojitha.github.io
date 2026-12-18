@@ -80,6 +80,50 @@ flowchart LR; A-->B
 
 Each type is numbered separately, in the order the blocks appear in the post. `caption` is optional; without it, only the label ("Figure 1") is shown.
 
+### Centring and sizing images and inline SVGs
+
+Use `center` to centre an image horizontally. Add one optional size class to
+limit its dimensions. The width limit is relative to the containing block,
+and `vh` is a percentage of the browser viewport height.
+
+| Class | Maximum width | Maximum height |
+|---|---:|---:|
+| `small` | 40% | 30vh |
+| `medium` | 60% | 50vh |
+| `large` | 90% | 75vh |
+
+For Markdown images, put the Kramdown attributes immediately after the closing
+parenthesis. The second example also adds a numbered caption.
+
+```markdown
+![Terminal layout](/assets/images/stem/x.png){: .center .small }
+
+![Terminal layout](/assets/images/stem/x.png){: .center .medium #fig-terminal caption="Terminal layout" }
+```
+
+For an inline SVG, wrap the existing drawing in a `div` and leave the SVG
+code unchanged. The `svg` must be a direct child of the wrapper.
+
+```html
+<div class="svg-wrapper center large">
+  <!-- Paste the complete <svg>…</svg> here. -->
+</div>
+```
+
+To [caption an inline SVG](#caption-an-inline-svg), add the figure ID and
+caption to the same wrapper. The [Python introduction](_posts/2026-10-18-PythonIntro.md)
+uses a large, centred diagram to illustrate `zip()`.
+
+```html
+<div id="fig-zip-function" caption="zip() function" class="svg-wrapper center large">
+  <!-- Paste the complete <svg>…</svg> here. -->
+</div>
+```
+
+Use `See [](#fig-zip-function).` in the post to link to the automatically
+numbered figure. The shared size rules are in
+[custom-styles.scss](_sass/minima/custom-styles.scss).
+
 ### Referencing a block
 
 ```markdown
@@ -135,7 +179,8 @@ See `_posts/2026-11-10-NeovimMarkdownLab.md` for a worked example.
 In a notebook Markdown cell, wrap the entire SVG in a `<div>` and give the wrapper a unique `id` starting with `fig-` and a `caption`. Close the wrapper before the next paragraph. The site's caption script skips IDs inside SVG drawings and uses the wrapper to place the numbered caption immediately below the diagram.
 
 ```html
-<div id="fig-single-neuron" caption="Computational structure of a single linear neuron">
+<div class="svg-wrapper center medium" id="fig-single-neuron"
+     caption="Computational structure of a single linear neuron">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230"
        role="img" aria-label="Single neuron architecture">
     <!-- Place the SVG drawing here. -->

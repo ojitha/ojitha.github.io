@@ -1575,8 +1575,18 @@ figure.captioned {
   text-align: center;
 
   > :not(figcaption) { text-align: left; }
-  > p > img { display: inline-block; }
+  > p > img:where(:not(.center)) { display: inline-block; }
 }
+
+img.center, .svg-wrapper.center > svg {
+  display: block;
+  margin-inline: auto;
+  height: auto;
+}
+
+img.small, .svg-wrapper.small > svg { max-width: 40%; max-height: 30vh; }
+img.medium, .svg-wrapper.medium > svg { max-width: 60%; max-height: 50vh; }
+img.large, .svg-wrapper.large > svg { max-width: 90%; max-height: 75vh; }
 
 figure.captioned > figcaption,
 table > caption {
