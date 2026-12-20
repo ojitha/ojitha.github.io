@@ -31,8 +31,6 @@ That integrates ontology parsing, semantic extraction, reasoning, and metric com
 > LLMs generate text based on learned statistical patterns but may produce outputs that are semantically inconsistent or factually incorrect relative to domain knowledge. Standard evaluation metrics (e.g., BLEU, ROUGE) focus on surface similarity rather than semantic validity. Domain-specific evaluation requires grounding outputs in formal knowledge representations.
 {:.yellow}
 
-
-
 ## 2. Background and Literature Review
 
 ### 2.1 Ontologies in Computer Science
@@ -45,7 +43,24 @@ The Resource Description Framework (RDF) models information as triples (subject-
 
 ### 2.3 Ontologies and Large Language Models
 
-Recent research explores integrating ontologies with LLMs to enhance knowledge grounding, alignment, and evaluation[^4] in discussion[^5]: Ontologies can guide LLM training, prompt engineering, and output verification by providing structured domain schemas. However, direct use of RDF/OWL ontologies as evaluation frameworks for LLM outputs remains an emerging area.
+Recent research explores integrating ontologies with LLMs to enhance knowledge grounding, alignment, and evaluation[^4] in discussion[^5]: Ontologies can guide LLM training, prompt engineering, and output verification by providing structured domain schemas. However, direct use of RDF/OWL ontologies as evaluation frameworks for LLM outputs remains an emerging area. 
+
+This google article: *Closing the loop from AI insights to action with one semantic model*{:gtxt}[^16], argues that enterprise AI agents can diagnose issues well, but still struggle to safely execute changes in live business systems. To move from commentary to trusted automation, Google Cloud advocates uniting analytics and operations under a single semantic model—and standardizing actions in the open via Apache Ossie[^17].
+
+#### One Semantic Model for Insights & Actions
+
+Extending read-only semantic layers (such as pairing Apache Ossie with the OKF[^18]) to cover actions—wired into APIs, workflows, and MCP connections—defines every operation in business terms across four properties:
+
+1. **Grounded inputs:** Semantic entities (e.g., shipment, alternate warehouse) instead of guessed IDs.
+2. **Declared impact:** Explicit state/metric effects so downstream refreshes know what to update and risky deletes can be blocked.
+3. **Deterministic rules:** Hard guardrails (e.g., blocking in-transit reroutes, requiring approval past a freight cost cap) rather than prompt-only guidance.
+4. **Reversibility:** Whether an action has a paired undo window or requires confirmation/ordering as irreversible.
+
+#### The Closed Feedback Loop
+
+1. **Trusted insights:** Consistent definitions surface reliable signals (delays, margin drops).
+2. **Verified impact:** Actions map to business concepts, enforce caps, and surface dollar/anomaly context for approvals[^19]  media-buying automation as an example).
+3. **Outcome learning:** Declared metric links feed real results back into insights and logs to refine policies over time.
 
 ### 2.4 Ontology-Based Evaluation Frameworks
 
@@ -174,8 +189,6 @@ The Pizza ontology[^9] models pizza types, ingredients, toppings, and preparatio
 - **Benefits:** Ontology-based Evals provide domain-aware, semantically rich evaluation beyond surface text similarity.
 - **Challenges:** *Mapping free text to ontology instances requires sophisticated NLP*; reasoning can be computationally intensive; tooling integration is nontrivial.
 
----
-
 ## 5. Discussion
 
 ### 5.1 Implications for LLM Evaluation
@@ -280,3 +293,15 @@ Future research should focus on developing integrated toolkits that automate ont
 
 [^15]: [SHACL-DS: A SHACL extension to validate RDF dataset](https://arxiv.org/abs/2505.09198v1){:target="_blank"}
 
+[^16]: [One semantic model for insights and actions \| Google Cloud Blog](https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions){:target="_blank"}
+
+[^17]: [Home - Apache Ossie (incubating)](https://ossie.apache.org/){:target="_blank"}
+
+[^18]: [Open Knowledge Framework (OKF)](https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics){:target="_blank"}
+
+[^19]: [Graph technologies underpin Yahoo system of action \| Google Cloud Blog](https://cloud.google.com/blog/products/databases/graph-technologies-underpin-yahoo-system-of-action){:target="_blank"}
+
+
+{:gtxt: .message color="green"}
+{:ytxt: .message color="yellow"}
+{:rtxt: .message color="red"}

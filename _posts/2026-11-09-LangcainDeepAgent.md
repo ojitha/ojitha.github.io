@@ -49,6 +49,111 @@ In modern AI engineering, turning a raw foundation model into an autonomous work
 > Agent = Model + Harness
 {:.info-box}
 
+According to LangChain, here is the anatomy of the Agent Harness:
+```mermaid
+flowchart TB
+    subgraph TOP[" "]
+        direction LR
+
+        subgraph EE["EXECUTION ENVIRONMENT"]
+            direction LR
+            CI("Code Interpreter")
+            SB("Sandbox")
+            FS("Filesystem")
+        end
+
+        subgraph DG["DELEGATION"]
+            direction LR
+            PL("Planning")
+            SA("Subagents")
+        end
+
+        subgraph ST["STEERING"]
+            HL("Human-in-the-loop")
+        end
+    end
+
+    J(( ))
+
+    subgraph CM["CONTEXT MANAGEMENT"]
+        direction LR
+        SK("Skills")
+        ME("Memory")
+        SU("Summarization")
+        CO("Context offloading")
+        PC("Prompt caching")
+    end
+
+    SB --- J
+    FS --- J
+
+    J --- SK
+    J --- ME
+    J --- SU
+    J --- CO
+
+    classDef execution fill:#7CC4F0,stroke:#5095C0,color:#081018
+    classDef delegation fill:#ACD8F3,stroke:#7BAFCF,color:#081018
+    classDef steering fill:#E1F2FF,stroke:#A9C9DF,color:#081018
+    classDef context fill:#395979,stroke:#29445F,color:#FFFFFF
+
+    class CI,SB,FS execution
+    class PL,SA delegation
+    class HL steering
+    class SK,ME,SU,CO,PC context
+
+    style J fill:#7CC4F0,stroke:none
+    style TOP fill:none,stroke:none
+    style EE fill:none,stroke:none
+    style DG fill:none,stroke:none
+    style ST fill:none,stroke:none
+    style CM fill:none,stroke:none
+
+    linkStyle default stroke:#7CC4F0,stroke-width:2px
+```
+In **LangChain Deep Agents**, middleware provides an extensible way to intercept, control, and modify the agent execution lifecycle without altering its core logic. When a request arrives, `before_agent` performs initialisation, such as preparing the agent state and loading relevant context. The `before_model` hook prepares messages and context before invoking the LLM, while `wrap_model_call` encapsulates the model invocation, enabling capabilities such as dynamic model selection, retries, and monitoring. The `after_model` hook processes the model response and can influence subsequent execution. If the model requests tool execution, `wrap_tool_call` intercepts and manages tool invocations, including filesystem operations, task delegation, and human-in-the-loop approval. Execution then returns to `before_model`, forming an iterative reasoning and tool-execution loop. Once the agent completes its task, `after_agent` performs final processing before returning the result. This middleware architecture enables Deep Agents to incorporate advanced capabilities such as planning, context summarisation, filesystem management, subagent delegation, and execution governance in a modular and composable manner.[^4].
+
+```mermaid
+flowchart TD
+    REQ([request]) --> BA(before_agent)
+    BA --> BM(before_model)
+
+    subgraph WMC["wrap_model_call"]
+        direction TB
+        M(model)
+    end
+
+    subgraph WTC["wrap_tool_call"]
+        direction TB
+        T(tools)
+    end
+
+    BM --> WMC
+    WMC --> AM(after_model)
+
+    AM -.-> WTC
+    WTC --> BM
+
+    AM -.-> AA(after_agent)
+    AA --> RES([result])
+
+    %% Node styles
+    classDef middleware fill:#0B1018,stroke:#0B1018,color:#7CC4F0,font-weight:bold
+    classDef terminal fill:#7CC4F0,stroke:#1767AD,color:#000000,font-weight:bold
+    classDef request fill:#000000,stroke:#000000,color:#7CC4F0,font-weight:bold
+
+    class BA,BM,AM,AA,M,T middleware
+    class REQ request
+    class RES terminal
+
+    %% Wrapper styles
+    style WMC fill:#EDF8FC,stroke:#7CC4F0,stroke-width:2px,color:#000000
+    style WTC fill:#EDF8FC,stroke:#7CC4F0,stroke-width:2px,color:#000000
+
+    linkStyle default stroke:#7CC4F0,stroke-width:2px
+```
+
+
 While a base language model provides reasoning and language capabilities, the **Agent Harness** serves as the surrounding runtime infrastructure. It allows the model to 
 
 - perceive context, 
@@ -1954,11 +2059,13 @@ sequenceDiagram
 
 
 
-[^1]: [What is an Agent Harness?](https://www.youtube.com/watch?v=R0ckdFjUF5U)
+[^1]: [What is an Agent Harness?](https://www.youtube.com/watch?v=R0ckdFjUF5U){:target="_blank" rel="noopener noreferrer"}
 
-[^2]: [Move Lens small dataset](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip)
+[^2]: [Move Lens small dataset](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip){:target="_blank" rel="noopener noreferrer"}
 
 [^3]:  [Lesson 8: HITL – Introduction to Deep Agents](https://academy.langchain.com/courses/take/foundation-introduction-to-deepagents/multimedia/76263203-lesson-8-hitl){:target="_blank" rel="noopener noreferrer"}, LangChain Academy
+
+[^4]: [LangChain Middleware Documentation](https://docs.langchain.com/oss/python/langchain/middleware/overview?utm_source=chatgpt.com){:target="_blank" rel="noopener noreferrer"}
 
 {:gtxt: .message color="green"}
 {:ytxt: .message color="yellow"}
